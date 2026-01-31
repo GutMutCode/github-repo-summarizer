@@ -127,7 +127,9 @@ class RepoCardOverlay {
   }
 
   getButtonGroup(card) {
-    return card.querySelector('.BtnGroup.d-flex');
+    return card.querySelector('.starring-container.d-flex') ||
+           card.querySelector('.js-toggler-container.d-flex') ||
+           card.querySelector('.BtnGroup.d-flex');
   }
 
   addOverlayToCard(card) {
