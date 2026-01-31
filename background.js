@@ -18,7 +18,7 @@ const AI_SELECTORS = {
 };
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === 'summarizeRepo') {
+  if (request.action === 'summarize') {
     handleSummarizeRepo(request.owner, request.repo)
       .then(() => sendResponse({ success: true }))
       .catch((error) => sendResponse({ success: false, error: error.message }));
