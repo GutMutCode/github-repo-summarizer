@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="extName"></title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 data-i18n="extName"></h1>
+      <p class="subtitle" data-i18n="extDescription"></p>
+    </header>
+
+    <div id="content">
+      <div class="settings-section">
+        <h2 data-i18n="selectService"></h2>
+        
+        <div class="service-options">
+          <label class="service-option">
+            <input type="radio" name="aiService" value="gemini" class="service-radio">
+            <span class="service-label" data-i18n="gemini"></span>
+          </label>
+
+          <label class="service-option">
+            <input type="radio" name="aiService" value="claude" class="service-radio">
+            <span class="service-label" data-i18n="claude"></span>
+          </label>
+
+          <label class="service-option">
+            <input type="radio" name="aiService" value="chatgpt" class="service-radio">
+            <span class="service-label" data-i18n="chatgpt"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
