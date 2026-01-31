@@ -89,34 +89,37 @@ class RepoCardOverlay {
   }
 
   getRepoInfoFromCard(card) {
-    const repoLink = card.querySelector('h3 a[href^="/"]');
-    if (repoLink) {
-      const href = repoLink.getAttribute('href');
+    // Strategy 1: Find link with owner/repo pattern in h3
+    // GitHub explore cards have two links: /owner (first) and /owner/repo (second)
+    const h3Links = card.querySelectorAll('h3 a[href^="/"]');
+    for (const link of h3Links) {
+      const href = link.getAttribute('href');
+      if (!href) continue;
       const parts = href.split('/').filter(p => p);
-      if (parts.length >= 2 && !['topics', 'collections', 'trending'].includes(parts[0])) {
+      // Must have exactly 2 parts (owner/repo) and not be special paths
+      if (parts.length === 2 && !['topics', 'collections', 'trending', 'explore'].includes(parts[0])) {
         return { owner: parts[0], repo: parts[1] };
       }
     }
 
-    // Fallback: extract from star button's login redirect URL
+    // Strategy 2: Find any repo link in the card (not just h3)
+    const allLinks = card.querySelectorAll('a[href^="/"]');
+    for (const link of allLinks) {
+      const href = link.getAttribute('href');
+      if (!href) continue;
+      const parts = href.split('/').filter(p => p);
+      if (parts.length === 2 && !['topics', 'collections', 'trending', 'explore', 'login', 'signup'].includes(parts[0])) {
+        return { owner: parts[0], repo: parts[1] };
+      }
+    }
+
+    // Strategy 3: Extract from star button's login redirect URL
     const starBtn = card.querySelector('a[href*="/login?return_to="]');
     if (starBtn) {
       const href = starBtn.getAttribute('href');
       const match = href.match(/return_to=%2F([^%]+)%2F([^%&]+)/);
       if (match) {
-        return { owner: match[1], repo: match[2] };
-      }
-    }
-
-    // Fallback: extract from data-hydro-click analytics link
-    const hydroLink = card.querySelector('a[data-hydro-click*="REPOSITORY"]');
-    if (hydroLink) {
-      const href = hydroLink.getAttribute('href');
-      if (href) {
-        const parts = href.split('/').filter(p => p);
-        if (parts.length >= 2) {
-          return { owner: parts[0], repo: parts[1] };
-        }
+        return { owner: decodeURIComponent(match[1]), repo: decodeURIComponent(match[2]) };
       }
     }
 
