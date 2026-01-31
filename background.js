@@ -96,7 +96,7 @@ async function openAIWithPrompt(service, prompt) {
 
   const tab = await chrome.tabs.create({
     url: config.url,
-    active: true
+    active: false
   });
 
   return new Promise((resolve, reject) => {
