@@ -1,0 +1,89 @@
+{
+  "extName": {
+    "message": "GitHub Repo Summarizer"
+  },
+  "extDescription": {
+    "message": "Quickly understand GitHub repositories by summarizing their README with AI"
+  },
+  "summarizeBtn": {
+    "message": "Summarize"
+  },
+  "loading": {
+    "message": "Summarizing..."
+  },
+  "selectService": {
+    "message": "Select AI Service"
+  },
+  "gemini": {
+    "message": "Google Gemini"
+  },
+  "claude": {
+    "message": "Anthropic Claude"
+  },
+  "chatgpt": {
+    "message": "OpenAI ChatGPT"
+  },
+  "readmeFailed": {
+    "message": "Failed to fetch README. Please try again."
+  },
+  "rateLimitExceeded": {
+    "message": "API rate limit exceeded. Please try again later."
+  },
+  "notGithubRepo": {
+    "message": "Please use this extension on a GitHub repository page."
+  },
+  "extracting": {
+    "message": "Extracting README..."
+  },
+  "summaryTabOpened": {
+    "message": "Summary tab opened!"
+  },
+  "extractFailed": {
+    "message": "Failed to extract README. Please try again."
+  },
+  "initFailed": {
+    "message": "Failed to fetch information. Please refresh the page and try again."
+  },
+  "promptTitle": {
+    "message": "Please summarize the following GitHub repository."
+  },
+  "repoInfo": {
+    "message": "Repository Information"
+  },
+  "repoNameLabel": {
+    "message": "Repository Name"
+  },
+  "requestSection": {
+    "message": "Request"
+  },
+  "readmeContent": {
+    "message": "README Content"
+  },
+  "summarizePrompt": {
+    "message": "Summarize this GitHub repository: $url$",
+    "placeholders": {
+      "url": {
+        "content": "$1",
+        "example": "https://github.com/user/repo"
+      }
+    }
+  },
+  "inputNotFound": {
+    "message": "Could not find AI service input field"
+  },
+  "sendBtnNotFound": {
+    "message": "Could not find AI service send button"
+  },
+  "summary": {
+    "message": "Summary"
+  },
+  "coreTopics": {
+    "message": "Core Topics"
+  },
+  "mainPoints": {
+    "message": "Main Points"
+  },
+  "conclusions": {
+    "message": "Conclusions"
+  }
+}

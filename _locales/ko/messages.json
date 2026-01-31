@@ -1,0 +1,89 @@
+{
+  "extName": {
+    "message": "GitHub 저장소 요약기"
+  },
+  "extDescription": {
+    "message": "GitHub 저장소의 README를 AI로 요약하여 빠르게 이해합니다"
+  },
+  "summarizeBtn": {
+    "message": "요약하기"
+  },
+  "loading": {
+    "message": "요약 중..."
+  },
+  "selectService": {
+    "message": "AI 서비스 선택"
+  },
+  "gemini": {
+    "message": "Google Gemini"
+  },
+  "claude": {
+    "message": "Anthropic Claude"
+  },
+  "chatgpt": {
+    "message": "OpenAI ChatGPT"
+  },
+  "readmeFailed": {
+    "message": "README를 가져오는데 실패했습니다. 다시 시도해주세요."
+  },
+  "rateLimitExceeded": {
+    "message": "API 요청 한도를 초과했습니다. 잠시 후 다시 시도해주세요."
+  },
+  "notGithubRepo": {
+    "message": "GitHub 저장소 페이지에서 사용해주세요."
+  },
+  "extracting": {
+    "message": "README 추출 중..."
+  },
+  "summaryTabOpened": {
+    "message": "요약 탭이 열렸습니다!"
+  },
+  "extractFailed": {
+    "message": "README 추출에 실패했습니다. 다시 시도해주세요."
+  },
+  "initFailed": {
+    "message": "정보를 가져오는데 실패했습니다. 페이지를 새로고침 후 다시 시도해주세요."
+  },
+  "promptTitle": {
+    "message": "다음 GitHub 저장소를 요약해주세요."
+  },
+  "repoInfo": {
+    "message": "저장소 정보"
+  },
+  "repoNameLabel": {
+    "message": "저장소명"
+  },
+  "requestSection": {
+    "message": "요청사항"
+  },
+  "readmeContent": {
+    "message": "README 내용"
+  },
+  "summarizePrompt": {
+    "message": "이 GitHub 저장소를 요약해줘: $url$",
+    "placeholders": {
+      "url": {
+        "content": "$1",
+        "example": "https://github.com/user/repo"
+      }
+    }
+  },
+  "inputNotFound": {
+    "message": "AI 서비스 입력창을 찾을 수 없습니다"
+  },
+  "sendBtnNotFound": {
+    "message": "AI 서비스 전송 버튼을 찾을 수 없습니다"
+  },
+  "summary": {
+    "message": "요약"
+  },
+  "coreTopics": {
+    "message": "핵심 주제"
+  },
+  "mainPoints": {
+    "message": "주요 포인트"
+  },
+  "conclusions": {
+    "message": "결론"
+  }
+}
