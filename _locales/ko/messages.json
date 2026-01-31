@@ -85,5 +85,8 @@
   },
   "conclusions": {
     "message": "결론"
+  },
+  "noReadmeNote": {
+    "message": "README 파일을 찾을 수 없습니다. 저장소 URL을 방문하여 확인해주세요."
   }
 }

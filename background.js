@@ -68,21 +68,27 @@ async function fetchReadme(owner, repo) {
 }
 
 function generatePrompt(owner, repo, readme) {
-  let prompt = `다음 GitHub 저장소를 요약해주세요:
+  const promptTitle = chrome.i18n.getMessage('promptTitle');
+  const repoInfo = chrome.i18n.getMessage('repoInfo');
+  const repoNameLabel = chrome.i18n.getMessage('repoNameLabel');
+  const readmeContent = chrome.i18n.getMessage('readmeContent');
+  const noReadme = chrome.i18n.getMessage('noReadmeNote');
 
-## 저장소 정보
-- 이름: ${owner}/${repo}
+  let prompt = `${promptTitle}
+
+## ${repoInfo}
+- ${repoNameLabel}: ${owner}/${repo}
 - URL: https://github.com/${owner}/${repo}
 `;
 
   if (readme) {
     prompt += `
-## README
+## ${readmeContent}
 ${readme}`;
   } else {
     prompt += `
-## 참고
-README 파일을 찾을 수 없습니다. 저장소 URL을 방문하여 확인해주세요.`;
+## Note
+${noReadme}`;
   }
 
   return prompt;

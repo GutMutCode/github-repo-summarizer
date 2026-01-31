@@ -85,5 +85,8 @@
   },
   "conclusions": {
     "message": "Conclusions"
+  },
+  "noReadmeNote": {
+    "message": "README file not found. Please visit the repository URL to check."
   }
 }
