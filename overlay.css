@@ -1,0 +1,134 @@
+/* GitHub Repo Summarizer - Button Overlay Styles */
+/* Harmonized with GitHub's Primer CSS design system */
+
+.gh-summarize-btn {
+  /* Positioning */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Sizing - GitHub standard button dimensions */
+  height: 32px;
+  padding: 5px 16px;
+  min-width: 32px;
+  
+  /* Typography */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  
+  /* Appearance - Primer CSS variables for dark mode support */
+  background-color: var(--color-btn-bg, #f6f8fa);
+  border: 1px solid var(--color-btn-border, #d0d7de);
+  border-radius: 6px;
+  color: var(--color-btn-text, #24292f);
+  
+  /* Interaction */
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s cubic-bezier(0.3, 0, 0.5, 1);
+  
+  /* Accessibility */
+  outline: none;
+  
+  /* Z-index for overlay positioning */
+  z-index: 1000;
+}
+
+/* Hover state - subtle background change matching GitHub's interaction pattern */
+.gh-summarize-btn:hover {
+  background-color: var(--color-btn-hover-bg, #f3f4f6);
+  border-color: var(--color-btn-hover-border, #c9cef5);
+  transition: all 0.15s cubic-bezier(0.3, 0, 0.5, 1);
+}
+
+/* Active/pressed state */
+.gh-summarize-btn:active {
+  background-color: var(--color-btn-active-bg, #eaeef2);
+  border-color: var(--color-btn-active-border, #b1baf8);
+  transition: all 0.05s cubic-bezier(0.3, 0, 0.5, 1);
+}
+
+/* Focus state for keyboard navigation */
+.gh-summarize-btn:focus {
+  outline: 2px solid var(--color-focus-fg, #0969da);
+  outline-offset: 2px;
+}
+
+/* Disabled state */
+.gh-summarize-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* SVG icon styling */
+.gh-summarize-btn svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* Loading state - disable interactions and show spinner */
+.gh-summarize-btn.loading {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* Spinning animation for loading icon */
+.gh-summarize-btn.loading svg {
+  animation: gh-spin 1s linear infinite;
+  margin-right: 6px;
+}
+
+/* Keyframe animation for loading spinner */
+@keyframes gh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dark mode support - Primer CSS automatically handles via CSS variables */
+@media (prefers-color-scheme: dark) {
+  .gh-summarize-btn {
+    background-color: var(--color-btn-bg, #21262d);
+    border-color: var(--color-btn-border, #30363d);
+    color: var(--color-btn-text, #c9d1d9);
+  }
+  
+  .gh-summarize-btn:hover {
+    background-color: var(--color-btn-hover-bg, #30363d);
+    border-color: var(--color-btn-hover-border, #8957e5);
+  }
+  
+  .gh-summarize-btn:active {
+    background-color: var(--color-btn-active-bg, #161b22);
+    border-color: var(--color-btn-active-border, #58a6ff);
+  }
+}
+
+/* Reduced motion support - respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  .gh-summarize-btn {
+    transition: none;
+  }
+  
+  .gh-summarize-btn.loading svg {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Button group integration - when placed with other GitHub buttons */
+.gh-summarize-btn + .gh-summarize-btn {
+  margin-left: 8px;
+}
+
+/* Tooltip support - for accessibility */
+.gh-summarize-btn[title] {
+  cursor: help;
+}
